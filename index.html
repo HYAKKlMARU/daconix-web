@@ -7,12 +7,31 @@
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 <link rel="alternate icon" href="assets/icons/favicon.ico">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<meta name="description" content="Ventas, compras, inventario multi-almacén, caja, bancos y contabilidad de doble partida en un solo sistema. Cada operación cuadra al centavo, en soles.">
+<meta name="description" content="ERP peruano en soles: ventas, compras, inventario por almacén, caja, bancos y contabilidad de doble partida en un solo sistema. Mira recorridos reales del sistema.">
+<link rel="canonical" href="https://daconix-web.onrender.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#100E24">
-<meta property="og:title" content="DACONIX OS — Tu operación completa, cuadrada al centavo">
-<meta property="og:description" content="Mira cómo DACONIX conecta ventas, stock, caja y contabilidad en tiempo real.">
+<meta property="og:site_name" content="DACONIX OS">
+<meta property="og:locale" content="es_PE">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 34'%3E%3Crect width='32' height='34' rx='6' fill='%23100E24'/%3E%3Cpath d='M7 6h8v14H7z' fill='%23F3F0E8'/%3E%3Cpath d='M17 6h8v14h-8zM7 23h18v1.6H7zm0 3.6h18v1.6H7z' fill='%23E2A93B'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://daconix-web.onrender.com/">
+<meta property="og:title" content="DACONIX OS — Tu operación completa, cuadrada al centavo">
+<meta property="og:description" content="Ventas, stock, caja y contabilidad conectados en un ERP hecho en Lima. Mira el sistema real, paso a paso.">
+<meta property="og:image" content="https://daconix-web.onrender.com/assets/og-daconix.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Panel general de DACONIX OS con ventas, cobros y saldos en soles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DACONIX OS — Tu operación completa, cuadrada al centavo">
+<meta name="twitter:description" content="Ventas, stock, caja y contabilidad conectados en un ERP hecho en Lima. Mira el sistema real, paso a paso.">
+<meta name="twitter:image" content="https://daconix-web.onrender.com/assets/og-daconix.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://daconix-web.onrender.com/#org","name":"DACONIX OS","url":"https://daconix-web.onrender.com/","logo":"https://daconix-web.onrender.com/assets/icons/apple-touch-icon.png","contactPoint":{"@type":"ContactPoint","telephone":"+51-999-707-530","contactType":"sales","areaServed":"PE","availableLanguage":"es"}},
+{"@type":"WebSite","@id":"https://daconix-web.onrender.com/#web","url":"https://daconix-web.onrender.com/","name":"DACONIX OS","inLanguage":"es-PE","publisher":{"@id":"https://daconix-web.onrender.com/#org"}},
+{"@type":"SoftwareApplication","name":"DACONIX OS","url":"https://daconix-web.onrender.com/","applicationCategory":"BusinessApplication","applicationSubCategory":"ERP","operatingSystem":"Web","inLanguage":"es-PE","image":"https://daconix-web.onrender.com/assets/og-daconix.jpg","description":"ERP en soles que une ventas, compras, inventario por almacén, caja, bancos y contabilidad de doble partida sobre los mismos movimientos.","publisher":{"@id":"https://daconix-web.onrender.com/#org"}}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
@@ -31,13 +50,12 @@
       <span>DACONIX<b>OS</b></span>
     </a>
     <nav class="nav__links" aria-label="Secciones">
-      <a href="#cine">Véalo operar</a>
-      <a href="#simulador">Simulador</a>
-      <a href="#reportes">Reportes</a>
+      <a href="#recorridos">Recorridos</a>
+      <a href="#planes">Planes</a>
       <a href="#modulos">Módulos</a>
       <a href="#control">Control</a>
       <a href="#porque">Por qué DACONIX</a>
-      <a href="#planes">Planes</a>
+      <a href="#faq">Preguntas</a>
     </nav>
     <div class="nav__cta">
       <a class="btn btn--ghost btn--sm" href="https://daconix-os.onrender.com/login" rel="noopener">Ingresar</a>
@@ -46,7 +64,7 @@
     <button class="nav__burger" aria-label="Abrir menú" aria-expanded="false" id="burger"><span></span><span></span></button>
   </div>
   <div class="nav__sheet" id="sheet" hidden>
-    <a href="#cine">Véalo operar</a><a href="#simulador">Simulador</a><a href="#reportes">Reportes</a><a href="#modulos">Módulos</a><a href="#control">Control</a><a href="#porque">Por qué DACONIX</a><a href="#planes">Planes</a>
+    <a href="#recorridos">Recorridos</a><a href="#planes">Planes</a><a href="#modulos">Módulos</a><a href="#control">Control</a><a href="#porque">Por qué DACONIX</a><a href="#faq">Preguntas</a>
     <a class="btn btn--ink js-wa" data-msg="Hola, quiero agendar una demo ejecutiva de DACONIX OS." href="#">Agendar demo ejecutiva</a>
   </div>
 </header>
@@ -61,13 +79,13 @@
       <h1 class="hero__title">Toda tu operación en un solo libro. <em>Cuadrado al centavo.</em></h1>
       <p class="hero__lead">Ventas, compras, inventario en varios almacenes, caja, bancos y contabilidad trabajan sobre los mismos movimientos. Cuando tu equipo entrega un pedido, el stock baja, la cartera se actualiza y el asiento se escribe solo.</p>
       <div class="hero__actions">
-        <a class="btn btn--ink btn--lg" href="#cine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg> Ver el ERP en acción</a>
+        <a class="btn btn--ink btn--lg" href="#recorridos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg> Ver el ERP en acción</a>
         <a class="btn btn--line btn--lg js-wa" data-msg="Hola, quiero una cotización de DACONIX OS para mi empresa." href="#">Cotizar por WhatsApp</a>
       </div>
       <dl class="hero__facts">
         <div><dt class="num" data-count="18">18</dt><dd>módulos conectados</dd></div>
-        <div><dt class="num" data-count="1102">1,102</dt><dd>pruebas automáticas en el servidor</dd></div>
         <div><dt class="num" data-count="10000">10,000</dt><dd>filas por importación desde Excel</dd></div>
+        <div><dt class="num">PCGE</dt><dd>plan contable peruano e IGV nativos</dd></div>
       </dl>
     </div>
 
@@ -116,195 +134,123 @@
   </div>
 </section>
 
-<!-- ============ CINE ============ -->
-<section class="cine" id="cine">
+<!-- ============ RECORRIDOS ============ -->
+<section class="rc" id="recorridos">
   <div class="wrap">
     <div class="sechead sechead--dark">
-      <p class="eyebrow eyebrow--gold">Véalo operar · 6 capítulos</p>
-      <h2 class="h2">Así se trabaja un día con DACONIX.</h2>
-      <p class="sub">Recorridos grabados sobre la interfaz real del sistema, con datos de ejemplo. Elige un capítulo o deja que avance solo.</p>
+      <p class="eyebrow eyebrow--gold">Recorridos · el sistema real</p>
+      <h2 class="h2">Mira el ERP trabajando, <em>pantalla por pantalla.</em></h2>
+      <p class="sub">Capturas reales de DACONIX OS tomadas paso a paso en la demo, con una empresa de ejemplo. Cuatro recorridos cortos: dale play o salta al paso que te interese.</p>
     </div>
 
-    <div class="player" id="player">
-      <aside class="player__chapters" id="chapters" aria-label="Capítulos"></aside>
-      <div class="player__main">
-        <div class="player__chrome">
-          <span class="chrome__dots"><i></i><i></i><i></i></span>
-          <span class="chrome__url"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 5V3.8a2.5 2.5 0 015 0V5M2.5 5h7v5h-7z" fill="none" stroke="currentColor"/></svg><span id="chromeUrl">daconix-os.onrender.com/ventas</span></span>
-          <span class="chrome__rec"><span class="dot dot--rec"></span> REC</span>
+    <div class="rc__player" id="rc" data-state="paused">
+      <aside class="rc__chapters" id="rcChapters" aria-label="Recorridos y pasos"></aside>
+      <div class="rc__main">
+        <div class="rc__chrome">
+          <span class="chrome__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="chrome__url"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 5V3.8a2.5 2.5 0 015 0V5M2.5 5h7v5h-7z" fill="none" stroke="currentColor"/></svg><span id="rcUrl">daconix-os.onrender.com/sales</span></span>
+          <span class="rc__count num" id="rcCount">Paso 01 / 16</span>
         </div>
-        <div class="player__viewport" id="viewport">
-          <div class="stage" id="stage"></div>
-          <div class="cursor" id="cursor" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M2 1.5l15 11.2-6.6 1.2 3.9 7.6-3 1.5-3.9-7.7L2 20z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="cursor__ring"></span></div>
-          <button class="player__bigplay" id="bigPlay" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-        </div>
-        <div class="player__caption" id="caption" aria-live="polite"></div>
-        <div class="player__controls">
-          <button class="ctl" id="playBtn" aria-label="Pausar"><svg class="i-pause" viewBox="0 0 16 16"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
-          <span class="ctl__time num" id="timeLbl">0:00 / 0:00</span>
-          <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Línea de tiempo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="scrub__fill" id="scrubFill"></div>
-            <div class="scrub__marks" id="scrubMarks"></div>
+        <div class="rc__view" id="rcView">
+          <div class="rc__cam" id="rcCam">
+            <img class="rc__img is-on" id="rcA" src="assets/recorridos/t1-01-m.webp" width="1600" height="1000" alt="Pantalla de Ventas de DACONIX OS con los indicadores del mes" loading="lazy" decoding="async">
+            <img class="rc__img" id="rcB" alt="" width="1600" height="1000" decoding="async">
+            <span class="rc__spot" id="rcSpot" aria-hidden="true"></span>
+            <span class="rc__cursor is-off" id="rcCursor" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M2 1.5l15 11.2-6.6 1.2 3.9 7.6-3 1.5-3.9-7.7L2 20z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><i></i></span>
           </div>
-          <button class="ctl ctl--txt" id="speedBtn" aria-label="Velocidad">1×</button>
-          <button class="ctl" id="fsBtn" aria-label="Pantalla completa"><svg viewBox="0 0 16 16"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <div class="rc__card is-on" id="rcCard" aria-hidden="true"><span class="num">Recorrido 1 de 4</span><b>De la cotización al cobro</b><small>Una venta completa: cotización, pedido, entrega, cobro y recibo.</small></div>
+          <button class="rc__big" id="rcBig" aria-label="Reproducir recorrido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+        </div>
+        <div class="rc__cap" id="rcCap" aria-live="polite"><p class="rc__capin"><b>Ventas, de un vistazo</b><span>Lo entregado en el mes, lo que falta entregar y el saldo por cobrar.</span></p></div>
+        <div class="rc__ctl">
+          <button class="ctl" id="rcPrev" aria-label="Paso anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3v10M13 3L6 8l7 5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
+          <button class="ctl" id="rcPlay" aria-label="Reproducir"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+          <button class="ctl" id="rcNext" aria-label="Paso siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 3v10M3 3l7 5-7 5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
+          <span class="ctl__time num" id="rcTime">0:00 / 1:12</span>
+          <div class="scrub" id="rcScrub" role="slider" tabindex="0" aria-label="Línea de tiempo del recorrido" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="scrub__fill" id="rcFill"></div>
+            <div class="scrub__marks" id="rcMarks"></div>
+          </div>
+          <button class="ctl ctl--txt" id="rcSpeed" aria-label="Cambiar velocidad">1×</button>
+          <button class="ctl" id="rcFs" aria-label="Pantalla completa"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         </div>
       </div>
     </div>
+
+    <div class="rc__docs">
+      <p class="rc__docs-t">Lo que sale del sistema, listo para imprimir o enviar en PDF</p>
+      <div class="rc__docs-g">
+        <button class="rc__doc" data-rc="0,6"><span class="rc__docimg"><img src="assets/recorridos/t1-07-m.webp" width="1600" height="1000" alt="Cotización en formato A4 generada por DACONIX OS" loading="lazy" decoding="async"></span><span class="rc__doct"><b>Cotización</b><small>Ver cómo se arma →</small></span></button>
+        <button class="rc__doc" data-rc="1,6"><span class="rc__docimg"><img src="assets/recorridos/t2-07-m.webp" width="1600" height="1000" alt="Orden de compra en formato A4 generada por DACONIX OS" loading="lazy" decoding="async"></span><span class="rc__doct"><b>Orden de compra</b><small>Ver cómo se arma →</small></span></button>
+        <button class="rc__doc" data-rc="0,15"><span class="rc__docimg"><img src="assets/recorridos/t1-16-m.webp" width="1600" height="1000" alt="Recibo de venta en formato A4 generado por DACONIX OS" loading="lazy" decoding="async"></span><span class="rc__doct"><b>Recibo de venta</b><small>Ver cómo se arma →</small></span></button>
+      </div>
+    </div>
+    <p class="rc__note">Capturas de DACONIX OS tomadas el 28 de noviembre de 2026 en la demo. La empresa, los clientes y los proveedores son ficticios; las cifras salen tal cual del sistema.</p>
   </div>
 </section>
 
-<!-- ============ SIMULADOR ============ -->
-<section class="sim" id="simulador">
+<!-- ============ PLANES ============ -->
+<section class="plans-sec" id="planes">
   <div class="wrap">
     <div class="sechead">
-      <p class="eyebrow">Simulador · pruébalo tú</p>
-      <h2 class="h2">Registra una venta. <em>Mira todo lo que se mueve.</em></h2>
-      <p class="sub">Así funciona por dentro: una sola operación actualiza cinco áreas del negocio. Cambia la cantidad, el precio o el medio de pago y observa el efecto.</p>
+      <p class="eyebrow">Planes</p>
+      <h2 class="h2">Del primer comprobante <em>al cierre contable.</em></h2>
     </div>
-
-    <div class="sim__grid">
-      <form class="sim__form card" id="simForm" autocomplete="off" onsubmit="return false">
-        <div class="sim__formhead"><span class="tag">Venta</span><span class="num muted" id="simDoc">V-002417</span></div>
-        <label class="field"><span>Cliente</span>
-          <select id="simClient">
-            <option value="Comercial Andina SAC|20512345671|credit">Comercial Andina SAC · RUC 20512345671</option>
-            <option value="Inversiones Rímac EIRL|20601122334|cash">Inversiones Rímac EIRL · RUC 20601122334</option>
-            <option value="Ferretería El Sol SRL|20498765432|credit">Ferretería El Sol SRL · RUC 20498765432</option>
-          </select>
-        </label>
-        <label class="field"><span>Producto</span>
-          <select id="simProduct">
-            <option value="0">Laptop ThinkPad E14 · stock 42</option>
-            <option value="1">Router Wi-Fi 6 AX3000 · stock 118</option>
-            <option value="2">Taladro percutor 13 mm · stock 26</option>
-          </select>
-        </label>
-        <div class="field"><span>Cantidad <b class="num" id="simQtyLbl">4</b></span>
-          <input type="range" id="simQty" min="1" max="40" value="4" aria-label="Cantidad">
-        </div>
-        <label class="field"><span>Precio unitario con IGV (S/)</span>
-          <input type="number" id="simPrice" min="1" step="0.01" value="3250.00" inputmode="decimal">
-        </label>
-        <fieldset class="field seg" id="simPay"><legend>Condición</legend>
-          <label><input type="radio" name="pay" value="cash" checked><span>Contado · efectivo</span></label>
-          <label><input type="radio" name="pay" value="bank"><span>Transferencia</span></label>
-          <label><input type="radio" name="pay" value="credit"><span>Crédito 30 días</span></label>
-        </fieldset>
-        <button class="btn btn--ink btn--block" id="simRun" type="button">Entregar y registrar</button>
-        <p class="tiny muted">Simulación con fines demostrativos. IGV 18 %. Cuentas según el Plan Contable General Empresarial.</p>
-      </form>
-
-      <div class="sim__out">
-        <article class="out card" data-out="doc">
-          <header><span class="out__n">1</span><h3>Comprobante</h3><span class="pill" id="oDocState">Borrador</span></header>
-          <dl class="kv">
-            <div><dt>Valor de venta</dt><dd class="num" id="oBase">—</dd></div>
-            <div><dt>IGV 18 %</dt><dd class="num" id="oIgv">—</dd></div>
-            <div class="kv--total"><dt>Total</dt><dd class="num" id="oTotal">—</dd></div>
-          </dl>
-        </article>
-        <article class="out card" data-out="stock">
-          <header><span class="out__n">2</span><h3>Inventario</h3><span class="pill" id="oStockState">—</span></header>
-          <div class="stockbar"><div class="stockbar__fill" id="oStockFill"></div><div class="stockbar__min" id="oStockMin"><span>mín.</span></div></div>
-          <p class="out__line"><span class="num" id="oStockFrom">—</span> <i>→</i> <b class="num" id="oStockTo">—</b> <span class="muted">unidades</span></p>
-          <p class="out__hint" id="oStockHint"></p>
-        </article>
-        <article class="out card" data-out="money">
-          <header><span class="out__n">3</span><h3 id="oMoneyTitle">Caja</h3><span class="pill" id="oMoneyState">—</span></header>
-          <p class="out__big num" id="oMoney">—</p>
-          <p class="out__hint" id="oMoneyHint"></p>
-        </article>
-        <article class="out card out--wide" data-out="journal">
-          <header><span class="out__n">4</span><h3>Asiento contable automático</h3><span class="pill pill--ok" id="oJState">—</span></header>
-          <table class="journal">
-            <thead><tr><th>Cuenta</th><th class="r">Debe</th><th class="r">Haber</th></tr></thead>
-            <tbody id="oJournal"></tbody>
-            <tfoot><tr><td>Totales</td><td class="r num" id="oJD">—</td><td class="r num" id="oJH">—</td></tr></tfoot>
-          </table>
-        </article>
-        <article class="out card out--wide" data-out="log">
-          <header><span class="out__n">5</span><h3>Bitácora</h3><span class="pill">Inalterable</span></header>
-          <ol class="log" id="oLog"></ol>
-        </article>
-      </div>
+    <div class="pl-period" role="radiogroup" aria-label="Periodo de pago">
+      <button type="button" role="radio" aria-checked="true" data-p="month">Mensual</button>
+      <button type="button" role="radio" aria-checked="false" data-p="year">Anual, 2 meses gratis</button>
     </div>
+    <div class="pl-grid">
+      <article class="pl">
+        <h3>Emprende</h3>
+        <p class="pl__who">Para empezar a ordenar tus ventas.</p>
+        <p class="pl__price"><span>S/</span><b class="pl__num" data-month="59">59</b><small class="pl__per">al mes</small></p>
+        <ul><li>1 usuario</li><li>Ventas</li><li>Cotizaciones e impresión</li></ul>
+        <a class="btn btn--line btn--block pl__go" data-plan="0" target="_blank" rel="noopener" href="https://wa.me/51999707530?text=Hola%2C%20quiero%20contratar%20el%20plan%20Emprende%20mensual%20de%20DACONIX%20OS.">Contratar Emprende</a>
+      </article>
+      <article class="pl pl--night">
+        <h3>Negocio</h3>
+        <p class="pl__who">Para un equipo con almacén y caja.</p>
+        <p class="pl__price"><span>S/</span><b class="pl__num" data-month="129">129</b><small class="pl__per">al mes</small></p>
+        <ul><li>5 usuarios</li><li>Todo lo de Emprende</li><li>Inventario y caja</li></ul>
+        <a class="btn btn--gold btn--block pl__go" data-plan="1" target="_blank" rel="noopener" href="https://wa.me/51999707530?text=Hola%2C%20quiero%20contratar%20el%20plan%20Negocio%20mensual%20de%20DACONIX%20OS.">Contratar Negocio</a>
+      </article>
+      <article class="pl">
+        <h3>Empresa</h3>
+        <p class="pl__who">Para operar y controlar desde un solo libro.</p>
+        <p class="pl__price"><span>S/</span><b class="pl__num" data-month="249">249</b><small class="pl__per">al mes</small></p>
+        <ul><li>Usuarios ampliados</li><li>Todo lo de Negocio</li><li>Contabilidad y reportes</li></ul>
+        <a class="btn btn--line btn--block pl__go" data-plan="2" target="_blank" rel="noopener" href="https://wa.me/51999707530?text=Hola%2C%20quiero%20contratar%20el%20plan%20Empresa%20mensual%20de%20DACONIX%20OS.">Contratar Empresa</a>
+      </article>
+    </div>
+    <p class="tiny muted pl-note">Precios en soles con IGV incluido. Contratas por WhatsApp. La facturación electrónica SUNAT está en certificación y aún no se incluye. Aplican los <a href="terminos.html">términos y condiciones</a>.</p>
   </div>
 </section>
-
-<!-- ============ REPORTES ============ -->
-<section class="rep" id="reportes">
-  <div class="wrap">
-    <div class="sechead">
-      <p class="eyebrow">Reportes para gerencia</p>
-      <h2 class="h2">El lunes a las 8:00, <em>ya sabes cómo va tu empresa.</em></h2>
-      <p class="sub">Cada cifra del panel se calcula a partir de los documentos registrados, no de una hoja aparte. Cambia el período, pasa el cursor sobre los gráficos y exporta lo que ves.</p>
-    </div>
-
-    <div class="dash card" id="dash">
-      <div class="dash__top">
-        <div>
-          <p class="muted tiny" id="dashDate">—</p>
-          <h3 class="dash__hello">Hola, Gerencia</h3>
-          <p class="dash__summary" id="dashSummary">—</p>
-        </div>
-        <div class="tabs" role="tablist" id="dashTabs">
-          <button role="tab" data-p="7">7 días</button>
-          <button role="tab" data-p="30" aria-selected="true">30 días</button>
-          <button role="tab" data-p="90">90 días</button>
-          <button role="tab" data-p="365">12 meses</button>
-        </div>
-      </div>
-
-      <div class="kpis" id="kpis"></div>
-
-      <div class="dash__row">
-        <div class="panel panel--chart">
-          <div class="panel__head"><h4>Ventas entregadas y cobros</h4><div class="legend"><span><i class="sw sw--a"></i>Ventas</span><span><i class="sw sw--b"></i>Cobrado</span></div></div>
-          <div class="chart" id="chartMain"><div class="tip" id="tip" hidden></div></div>
-        </div>
-        <div class="panel">
-          <div class="panel__head"><h4>Embudo comercial</h4></div>
-          <div class="funnel" id="funnel"></div>
-          <div class="panel__head panel__head--mt"><h4>Medios de pago</h4></div>
-          <div class="donutwrap"><svg class="donut" id="donut" viewBox="0 0 120 120" aria-hidden="true"></svg><ul class="donut__legend" id="donutLegend"></ul></div>
-        </div>
-      </div>
-
-      <div class="dash__row dash__row--3">
-        <div class="panel">
-          <div class="panel__head"><h4>Antigüedad de la cobranza</h4></div>
-          <div class="aging" id="aging"></div>
-        </div>
-        <div class="panel">
-          <div class="panel__head"><h4>Clientes que más compran</h4></div>
-          <ol class="rank" id="rank"></ol>
-        </div>
-        <div class="panel">
-          <div class="panel__head"><h4>Almacenes · valor al costo</h4></div>
-          <div class="wh" id="wh"></div>
-        </div>
-      </div>
-
-      <div class="panel panel--table">
-        <div class="panel__head">
-          <h4>Reposición requerida <span class="pill pill--warn" id="repCount">—</span></h4>
-          <div class="panel__actions">
-            <button class="btn btn--line btn--sm" id="exportCsv">Exportar CSV</button>
-            <button class="btn btn--ink btn--sm" id="prepBuy">Preparar compra</button>
-          </div>
-        </div>
-        <div class="tablewrap">
-          <table class="tbl" id="repTable">
-            <thead><tr><th><input type="checkbox" id="repAll" aria-label="Seleccionar todo" checked></th><th>Producto</th><th>Almacén</th><th class="r">Disponible</th><th class="r">Mínimo</th><th>Cobertura</th><th class="r">Sugerido</th><th class="r">Costo estimado</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="tiny muted" id="repNote">El stock no cambia al preparar la compra: se crea un borrador de orden para revisar cantidades y costos.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<script>
+(function () {
+  var sec = document.getElementById('planes'), period = 'month';
+  var local = false;
+  var names = ['Emprende', 'Negocio', 'Empresa'];
+  function links() {
+    sec.querySelectorAll('.pl__go').forEach(function (a) {
+      var i = a.dataset.plan;
+      if (local) { a.href = 'pago.html?plan=' + i + '&periodo=' + period; a.removeAttribute('target'); a.textContent = 'Elegir ' + names[i]; }
+      else a.href = 'https://wa.me/51999707530?text=' + encodeURIComponent('Hola, quiero contratar el plan ' + names[i] + (period === 'year' ? ' anual' : ' mensual') + ' de DACONIX OS.');
+    });
+  }
+  sec.querySelectorAll('.pl-period button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      period = b.dataset.p;
+      var year = period === 'year';
+      sec.querySelectorAll('.pl-period button').forEach(function (x) { x.setAttribute('aria-checked', x === b); });
+      sec.querySelectorAll('.pl__num').forEach(function (n) { n.textContent = (n.dataset.month * (year ? 10 : 1)).toLocaleString('en-US'); });
+      sec.querySelectorAll('.pl__per').forEach(function (n) { n.textContent = year ? 'al año' : 'al mes'; });
+      links();
+    });
+  });
+  links();
+})();
+</script>
 
 <!-- ============ MODULOS ============ -->
 <section class="mods" id="modulos">
@@ -405,14 +351,14 @@
       <h2 class="h2">Un ERP del tamaño de tu empresa, <em>con un equipo que responde.</em></h2>
     </div>
     <div class="cmp card">
-      <div class="cmp__row cmp__row--head"><span></span><span>Hojas de cálculo</span><span>ERP extranjero típico</span><span class="cmp__us">DACONIX OS</span></div>
-      <div class="cmp__row"><span>Venta, stock, caja y contabilidad conectados</span><span class="no">Manual</span><span class="mid">Con módulos y consultoría</span><span class="yes">Desde el primer día</span></div>
-      <div class="cmp__row"><span>Soles, IGV y Plan Contable peruano</span><span class="mid">Fórmulas propias</span><span class="mid">Localización adicional</span><span class="yes">Nativo</span></div>
-      <div class="cmp__row"><span>Autocompletar RUC y DNI</span><span class="no">No</span><span class="mid">Variable</span><span class="yes">Incluido</span></div>
-      <div class="cmp__row"><span>Inventario por almacén, lotes y series</span><span class="no">Frágil</span><span class="yes">Sí</span><span class="yes">Sí</span></div>
-      <div class="cmp__row"><span>Bitácora de cada cambio</span><span class="no">No</span><span class="yes">Sí</span><span class="yes">Sí</span></div>
-      <div class="cmp__row"><span>Soporte por WhatsApp con una persona</span><span class="no">—</span><span class="mid">Ticket o partner</span><span class="yes">Directo</span></div>
-      <div class="cmp__row"><span>Tus datos se exportan cuando quieras</span><span class="yes">Sí</span><span class="mid">Variable</span><span class="yes">JSON, CSV y Excel</span></div>
+      <div class="cmp__row cmp__row--head"><span></span><span>Hojas de cálculo</span><span class="cmp__us">DACONIX OS</span></div>
+      <div class="cmp__row"><span>Venta, stock, caja y contabilidad conectados</span><span class="no">A mano, archivo por archivo</span><span class="yes">Desde el primer día</span></div>
+      <div class="cmp__row"><span>Soles, IGV y Plan Contable peruano</span><span class="mid">Fórmulas propias</span><span class="yes">Nativo</span></div>
+      <div class="cmp__row"><span>Autocompletar RUC y DNI</span><span class="no">No</span><span class="yes">Incluido</span></div>
+      <div class="cmp__row"><span>Inventario por almacén, lotes y series</span><span class="no">Frágil</span><span class="yes">Con kardex</span></div>
+      <div class="cmp__row"><span>Bitácora de cada cambio</span><span class="no">No</span><span class="yes">Usuario, fecha y resultado</span></div>
+      <div class="cmp__row"><span>Soporte por WhatsApp con una persona</span><span class="no">—</span><span class="yes">Directo</span></div>
+      <div class="cmp__row"><span>Tus datos se exportan cuando quieras</span><span class="yes">Sí</span><span class="yes">JSON, CSV y Excel</span></div>
     </div>
 
     <div class="road">
@@ -423,69 +369,6 @@
     </div>
   </div>
 </section>
-
-<!-- ============ PLANES ============ -->
-<section class="plans-sec" id="planes">
-  <div class="wrap">
-    <div class="sechead">
-      <p class="eyebrow">Planes</p>
-      <h2 class="h2">Del primer comprobante <em>al cierre contable.</em></h2>
-    </div>
-    <div class="pl-period" role="radiogroup" aria-label="Periodo de pago">
-      <button type="button" role="radio" aria-checked="true" data-p="month">Mensual</button>
-      <button type="button" role="radio" aria-checked="false" data-p="year">Anual, 2 meses gratis</button>
-    </div>
-    <div class="pl-grid">
-      <article class="pl">
-        <h3>Emprende</h3>
-        <p class="pl__who">Para empezar a ordenar tus ventas.</p>
-        <p class="pl__price"><span>S/</span><b class="pl__num" data-month="59">59</b><small class="pl__per">al mes</small></p>
-        <ul><li>1 usuario</li><li>Ventas</li><li>Cotizaciones e impresión</li></ul>
-        <a class="btn btn--line btn--block pl__go" data-plan="0" target="_blank" rel="noopener" href="https://wa.me/51999707530?text=Hola%2C%20quiero%20contratar%20el%20plan%20Emprende%20mensual%20de%20DACONIX%20OS.">Contratar Emprende</a>
-      </article>
-      <article class="pl pl--night">
-        <h3>Negocio</h3>
-        <p class="pl__who">Para un equipo con almacén y caja.</p>
-        <p class="pl__price"><span>S/</span><b class="pl__num" data-month="129">129</b><small class="pl__per">al mes</small></p>
-        <ul><li>5 usuarios</li><li>Todo lo de Emprende</li><li>Inventario y caja</li></ul>
-        <a class="btn btn--gold btn--block pl__go" data-plan="1" target="_blank" rel="noopener" href="https://wa.me/51999707530?text=Hola%2C%20quiero%20contratar%20el%20plan%20Negocio%20mensual%20de%20DACONIX%20OS.">Contratar Negocio</a>
-      </article>
-      <article class="pl">
-        <h3>Empresa</h3>
-        <p class="pl__who">Para operar y controlar desde un solo libro.</p>
-        <p class="pl__price"><span>S/</span><b class="pl__num" data-month="249">249</b><small class="pl__per">al mes</small></p>
-        <ul><li>Usuarios ampliados</li><li>Todo lo de Negocio</li><li>Contabilidad y reportes</li></ul>
-        <a class="btn btn--line btn--block pl__go" data-plan="2" target="_blank" rel="noopener" href="https://wa.me/51999707530?text=Hola%2C%20quiero%20contratar%20el%20plan%20Empresa%20mensual%20de%20DACONIX%20OS.">Contratar Empresa</a>
-      </article>
-    </div>
-    <p class="tiny muted pl-note">Precios en soles con IGV incluido. Contratas por WhatsApp. La facturación electrónica SUNAT está en certificación y aún no se incluye. Aplican los <a href="terminos.html">términos y condiciones</a>.</p>
-  </div>
-</section>
-<script>
-(function () {
-  var sec = document.getElementById('planes'), period = 'month';
-  var local = false;
-  var names = ['Emprende', 'Negocio', 'Empresa'];
-  function links() {
-    sec.querySelectorAll('.pl__go').forEach(function (a) {
-      var i = a.dataset.plan;
-      if (local) { a.href = 'pago.html?plan=' + i + '&periodo=' + period; a.removeAttribute('target'); a.textContent = 'Elegir ' + names[i]; }
-      else a.href = 'https://wa.me/51999707530?text=' + encodeURIComponent('Hola, quiero contratar el plan ' + names[i] + (period === 'year' ? ' anual' : ' mensual') + ' de DACONIX OS.');
-    });
-  }
-  sec.querySelectorAll('.pl-period button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      period = b.dataset.p;
-      var year = period === 'year';
-      sec.querySelectorAll('.pl-period button').forEach(function (x) { x.setAttribute('aria-checked', x === b); });
-      sec.querySelectorAll('.pl__num').forEach(function (n) { n.textContent = (n.dataset.month * (year ? 10 : 1)).toLocaleString('en-US'); });
-      sec.querySelectorAll('.pl__per').forEach(function (n) { n.textContent = year ? 'al año' : 'al mes'; });
-      links();
-    });
-  });
-  links();
-})();
-</script>
 
 <!-- ============ IMPLEMENTACION ============ -->
 <section class="impl">
@@ -542,7 +425,7 @@
   <div class="wrap">
     <a class="bigfoot__brand" href="#top" aria-label="DACONIX OS, inicio"><svg class="brand__mark" viewBox="0 0 115.26 138.92" aria-hidden="true"><path d="M0 100L0 0L29.51 0L29.51 100Z" fill="currentColor"/><path d="M36.92 0L55.81 0Q74.27 0 87.57 5.81Q100.87 11.63 108.07 22.82Q115.26 34.01 115.26 50Q115.26 66.13 108.07 77.25Q100.87 88.37 87.57 94.19Q74.27 100 55.81 100L36.92 100L36.92 78.05L54.07 78.05Q67.88 78.05 76.38 71.08Q84.88 64.1 84.88 51.6L84.88 48.26Q84.88 35.9 76.38 28.92Q67.88 21.95 54.07 21.95L36.92 21.95Z" fill="currentColor"/><path d="M0 114.83H115.26V124.09H0Z M0 129.65H115.26V138.92H0Z" fill="#E2A93B"/></svg><span>DACONIX <b>OS</b></span></a>
     <div class="bigfoot__grid">
-      <div><h3>Producto</h3><ul><li><a href="#cine" >Véalo operar</a></li><li><a href="#simulador" >Simulador</a></li><li><a href="#reportes" >Reportes</a></li><li><a href="#modulos" >Módulos</a></li><li><a href="#control" >Control y seguridad</a></li></ul></div>
+      <div><h3>Producto</h3><ul><li><a href="#recorridos" >Recorridos del sistema</a></li><li><a href="#modulos" >Módulos</a></li><li><a href="#control" >Control y seguridad</a></li><li><a href="#porque" >Por qué DACONIX</a></li></ul></div>
       <div><h3>Planes</h3><ul><li><a href="#planes" >Emprende</a></li><li><a href="#planes" >Negocio</a></li><li><a href="#planes" >Empresa</a></li><li><a href="https://daconix-os.onrender.com/login" rel="noopener">Ingresar al sistema</a></li></ul></div>
       <div><h3>Ayuda</h3><ul><li><a href="#faq" >Preguntas frecuentes</a></li><li><a href="#porque" >Por qué DACONIX</a></li><li><a href="https://wa.me/51999707530?text=Hola%2C%20quiero%20agendar%20una%20demo%20ejecutiva%20de%20DACONIX%20OS." target="_blank" rel="noopener">Agendar demo</a></li><li><a href="https://wa.me/51999707530?text=Hola%2C%20tengo%20una%20consulta%20sobre%20DACONIX%20OS." target="_blank" rel="noopener">Soporte por WhatsApp</a></li></ul></div>
       <div><h3>Legal</h3><ul><li><a href="terminos.html" >Términos y condiciones</a></li><li><a href="privacidad.html" >Política de privacidad</a></li><li><a href="cookies.html" >Política de cookies</a></li><li><a href="reclamaciones.html" >Libro de Reclamaciones</a></li></ul></div>
@@ -559,7 +442,7 @@
   <div class="bigfoot__base">
     <div class="wrap">
       <p>© 2026 DACONIX OS. <span class="dato" data-empresa="razonSocial">[completar: razón social]</span>, RUC <span class="dato" data-empresa="ruc">[completar: RUC]</span>. Hecho en Lima, Perú.</p>
-      <p>Las pantallas y cifras de este sitio son ilustrativas, con datos de ejemplo.</p>
+      <p>Los recorridos son capturas reales del sistema con datos de ejemplo. Las demás animaciones de esta página son ilustrativas.</p>
     </div>
   </div>
 </footer>
@@ -569,6 +452,6 @@
 <script src="assets/empresa.js"></script>
 <script src="assets/legal.js"></script>
 <script src="assets/app.js" defer></script>
-<script src="assets/cinema.js" defer></script>
+<script src="assets/recorridos.js" defer></script>
 </body>
 </html>

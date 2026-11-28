@@ -9,12 +9,10 @@
   const S = (v) => (v < 0 ? "− S/ " : "S/ ") + nf.format(Math.abs(v));
   const Sk = (v) => (v >= 1e6 ? "S/ " + (v / 1e6).toFixed(2) + " M" : v >= 1e4 ? "S/ " + (v / 1e3).toFixed(1) + " mil" : S(v));
   const r2 = (v) => Math.round(v * 100) / 100;
-  const Sc = (v) => (v >= 1e6 ? "S/ " + (v / 1e6).toFixed(1) + " M" : v >= 1e3 ? "S/ " + (v / 1e3).toFixed(1) + " mil" : S(v));
   const WA = "51999707530";
   window.DX = { $, $$, S, Sk, nf, ni, r2, RM };
 
   /* ---------- Utilidades ---------- */
-  function seeded(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
   function tween(from, to, ms, fn, done) {
     if (RM || ms <= 0) { fn(to); done && done(); return; }
     const t0 = performance.now();
@@ -52,12 +50,13 @@
   /* =========================================================
      LIBRO EN VIVO — operaciones automáticas y su efecto
      ========================================================= */
+  // Empresa de ejemplo: los mismos nombres ficticios que aparecen en los recorridos.
   const L = {
-    clients: ["Comercial Andina SAC", "Inversiones Rímac EIRL", "Ferretería El Sol SRL", "Distribuidora Pacífico SAC", "Corporación Inka Tech SAC", "Grupo Mistral SAC", "Textiles San Isidro SA", "Agroexport Ica SAC"],
-    supps: ["Importaciones Lima Norte SAC", "Tecnología Global Perú SAC", "Aceros del Sur SA"],
-    prods: [["Laptop ThinkPad E14", 3250], ["Router Wi-Fi 6 AX3000", 389.9], ["Taladro percutor 13 mm", 459], ["Monitor 27\" QHD", 1189], ["Impresora térmica 80 mm", 642.5], ["Switch PoE 24 puertos", 1890]],
-    wh: ["Almacén Central", "Sucursal Trujillo", "Tienda Miraflores"],
-    users: ["M. Quispe", "R. Salazar", "A. Huamán", "L. Paredes"],
+    clients: ["Constructora Pukará del Sur SAC", "Inmobiliaria Terrazas de Surco SAC", "Ferretería Doña Rosa EIRL", "Servicios Generales Kallpa SRL", "Acabados Finos del Norte SAC"],
+    supps: ["Aceros y Cementos Andinos SAC", "Importadora Eléctrica Lima Norte SAC"],
+    prods: [["Cemento Portland tipo I, bolsa 42.5 kg", 32.9, 60], ["Fierro corrugado 1/2\" x 9 m", 46.5, 40], ["Pintura látex lavable, galón", 79.9, 12], ["Cable THW 14 AWG, rollo 100 m", 189, 6], ["Taladro percutor 650 W", 259, 3], ["Tubo PVC agua 1/2\" x 5 m", 11.5, 30]],
+    wh: ["Almacén Central", "Almacén Norte", "Tienda Surco"],
+    users: ["V. Quispe", "D. Salazar", "R. Huamán", "L. Paredes"],
   };
   const feed = $("#ledgerFeed"), clock = $("#ledgerClock"), fx = $("#ledgerFx");
   const st = { debe: 184260.4, stock: 12840, ar: 52520.4, cash: 12480.5, log: 3912, n: 2410 };
@@ -70,7 +69,7 @@
   function ledgerEvent() {
     const k = rnd(); let ic, cls = "", title, sub, amt, eff;
     if (k < 0.46) {
-      const [p, pr] = pick(L.prods), q = 1 + Math.floor(rnd() * 6), tot = r2(pr * q), c = pick(L.clients);
+      const [p, pr, qm] = pick(L.prods), q = 1 + Math.floor(rnd() * qm), tot = r2(pr * q), c = pick(L.clients);
       st.n++; ic = "↗"; cls = "ic--out"; title = `Venta entregada · V-00${st.n}`; sub = `${c} · ${q} × ${p}`; amt = S(tot);
       st.stock -= q; st.ar += tot; st.debe += tot; eff = ["stock", "ar"];
     } else if (k < 0.74) {
@@ -97,172 +96,6 @@
   let ledgerT = null;
   onView($(".ledger"), (v) => { clearInterval(ledgerT); if (v && !RM) ledgerT = setInterval(ledgerEvent, 2600); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) clearInterval(ledgerT); });
-
-  /* =========================================================
-     SIMULADOR DE VENTA
-     ========================================================= */
-  const SP = [
-    { name: "Laptop ThinkPad E14", stock: 42, min: 15, cost: 2410, price: 3250 },
-    { name: "Router Wi-Fi 6 AX3000", stock: 118, min: 40, cost: 236.5, price: 389.9 },
-    { name: "Taladro percutor 13 mm", stock: 26, min: 10, cost: 301.2, price: 459 },
-  ];
-  const sim = { prod: $("#simProduct"), qty: $("#simQty"), price: $("#simPrice"), client: $("#simClient"), doc: 2417, logs: [] };
-  const payOf = () => $("input[name=pay]:checked").value;
-  function simCompute() {
-    const p = SP[+sim.prod.value], q = +sim.qty.value, pu = Math.max(0, +sim.price.value || 0);
-    const total = r2(pu * q), base = r2(total / 1.18), igv = r2(total - base), cost = r2(p.cost * q), after = p.stock - q;
-    return { p, q, pu, total, base, igv, cost, after, pay: payOf() };
-  }
-  function simRender(anim) {
-    const c = simCompute(), p = c.p;
-    sim.qty.max = p.stock; if (+sim.qty.value > p.stock) sim.qty.value = p.stock;
-    sim.qty.style.setProperty("--p", ((sim.qty.value - 1) / (sim.qty.max - 1)) * 100 + "%");
-    $("#simQtyLbl").textContent = c.q;
-    $("#oBase").textContent = S(c.base); $("#oIgv").textContent = S(c.igv); $("#oTotal").textContent = S(c.total);
-    $("#oStockFrom").textContent = ni.format(p.stock); $("#oStockTo").textContent = ni.format(Math.max(0, c.after));
-    const pct = (Math.max(0, c.after) / p.stock) * 100, minPct = (p.min / p.stock) * 100;
-    $("#oStockFill").style.width = pct + "%"; $("#oStockMin").style.left = minPct + "%";
-    const low = c.after < p.min;
-    $("#oStockFill").classList.toggle("is-low", low);
-    const ss = $("#oStockState"); ss.className = "pill " + (low ? "pill--warn" : "pill--ok"); ss.textContent = low ? "Bajo el mínimo" : "Disponible";
-    $("#oStockHint").innerHTML = low ? `Queda por debajo del mínimo (${p.min}). Aparece en <b>Reposición requerida</b> con ${p.min * 2 - c.after} unidades sugeridas.` : `Salida del Almacén Central registrada en el kardex al costo: <b>${S(c.cost)}</b>.`;
-    const mt = $("#oMoneyTitle"), ms = $("#oMoneyState"), mh = $("#oMoneyHint"), mo = $("#oMoney");
-    if (c.pay === "cash") { mt.textContent = "Caja"; ms.className = "pill pill--ok"; ms.textContent = "Efectivo"; mo.textContent = "+ " + S(c.total); mh.innerHTML = `El efectivo esperado del turno sube a <b>${S(12480.5 + c.total)}</b>. Al cierre se compara con lo contado.`; }
-    else if (c.pay === "bank") { mt.textContent = "Banco"; ms.className = "pill pill--vi"; ms.textContent = "Transferencia"; mo.textContent = "+ " + S(c.total); mh.innerHTML = "Queda pendiente de <b>conciliación bancaria</b> contra el extracto importado."; }
-    else { mt.textContent = "Por cobrar"; ms.className = "pill pill--warn"; ms.textContent = "Crédito 30 d"; mo.textContent = "+ " + S(c.total); mh.innerHTML = `Entra a la cartera <b>por vencer</b>. Vence el ${new Date(Date.now() + 30 * 864e5).toLocaleDateString("es-PE", { day: "numeric", month: "short" })}.`; }
-    const cta = c.pay === "cash" ? ["1011", "Caja"] : c.pay === "bank" ? ["1041", "Cuentas corrientes operativas"] : ["1212", "Facturas por cobrar"];
-    const rows = [[cta[0], cta[1], c.total, 0], ["4011", "IGV · cuenta propia", 0, c.igv], ["7011", "Venta de mercaderías", 0, c.base], ["6911", "Costo de ventas · mercaderías", c.cost, 0], ["2011", "Mercaderías", 0, c.cost]];
-    const D = r2(rows.reduce((a, r) => a + r[2], 0)), H = r2(rows.reduce((a, r) => a + r[3], 0));
-    $("#oJournal").innerHTML = rows.map((r, i) => `<tr style="animation-delay:${anim ? i * 90 : 0}ms"><td><code>${r[0]}</code>${r[1]}</td><td class="r num">${r[2] ? S(r[2]) : ""}</td><td class="r num">${r[3] ? S(r[3]) : ""}</td></tr>`).join("");
-    $("#oJD").textContent = S(D); $("#oJH").textContent = S(H);
-    const js = $("#oJState"); js.textContent = D === H ? "Debe = Haber" : "Descuadre"; js.className = "pill " + (D === H ? "pill--ok" : "pill--bad");
-    return c;
-  }
-  function simLog(items) {
-    const ol = $("#oLog"), now = new Date();
-    items.forEach((t, i) => { const li = document.createElement("li"); const tm = new Date(now.getTime() + i * 1000).toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit", second: "2-digit" }); li.innerHTML = `<span class="num">${tm}</span><span>${t}</span><em>201</em>`; li.style.animationDelay = i * 120 + "ms"; ol.prepend(li); });
-    while (ol.children.length > 5) ol.lastChild.remove();
-  }
-  ["input", "change"].forEach((ev) => [sim.prod, sim.qty, sim.price, sim.client].forEach((el) => el.addEventListener(ev, () => { if (el === sim.prod) sim.price.value = SP[+sim.prod.value].price.toFixed(2); $("#oDocState").textContent = "Borrador"; $("#oDocState").className = "pill"; simRender(false); })));
-  $$("input[name=pay]").forEach((r) => r.addEventListener("change", () => simRender(false)));
-  $("#simRun").addEventListener("click", () => {
-    const c = simRender(true), cli = sim.client.value.split("|")[0], doc = "V-00" + sim.doc;
-    const ds = $("#oDocState"); ds.textContent = "Entregada"; ds.className = "pill pill--ok";
-    $$(".out").forEach((o, i) => setTimeout(() => hit(o, "is-hit", 1100), i * 180));
-    simLog([`Creó venta ${doc} · ${cli}`, "Confirmó pedido · stock validado", `Entregó · salida ${c.q} und`, c.pay === "credit" ? "Registró cuenta por cobrar" : "Registró cobro · " + (c.pay === "cash" ? "efectivo" : "transferencia"), "Generó asiento contable"].reverse());
-    sim.doc++; $("#simDoc").textContent = "V-00" + sim.doc;
-  });
-  simRender(false);
-  simLog(["Abrió turno de caja · Almacén Central"]);
-
-  /* =========================================================
-     PANEL DE REPORTES
-     ========================================================= */
-  const dash = { p: 30 };
-  const clientsTop = ["Corporación Inka Tech SAC", "Comercial Andina SAC", "Grupo Mistral SAC", "Agroexport Ica SAC", "Ferretería El Sol SRL"];
-  const repItems = [
-    ["Laptop ThinkPad E14", "PROD-00412", "Almacén Central", 6, 15, 2410],
-    ["Switch PoE 24 puertos", "PROD-01188", "Sucursal Trujillo", 2, 8, 1290],
-    ["Impresora térmica 80 mm", "PROD-02275", "Tienda Miraflores", 3, 12, 418.6],
-    ["Router Wi-Fi 6 AX3000", "PROD-00933", "Almacén Central", 22, 40, 236.5],
-    ["Monitor 27\" QHD", "PROD-01540", "Sucursal Trujillo", 0, 10, 845],
-    ["Taladro percutor 13 mm", "PROD-03011", "Tienda Miraflores", 4, 10, 301.2],
-  ];
-  function dashData(p) {
-    const R = seeded(p * 97 + 13), n = p === 365 ? 12 : p === 90 ? 13 : p === 30 ? 30 : 7;
-    const scale = p === 365 ? 30.4 : p === 90 ? 7 : 1;
-    const series = []; let sv = 0, sc = 0;
-    for (let i = 0; i < n; i++) {
-      const wd = p <= 30 ? new Date(Date.now() - (n - 1 - i) * 864e5).getDay() : 3;
-      const base = (wd === 0 ? 0.62 : wd === 6 ? 0.84 : 1) * (8400 + R() * 3000) * scale * (1 + i / n * 0.18);
-      const v = r2(base), c = r2(base * (0.62 + R() * 0.36)); series.push({ v, c, i }); sv += v; sc += c;
-    }
-    const prev = 1 + (R() * 0.22 - 0.04);
-    return { n, series, sales: r2(sv), coll: r2(sc), ar: r2(sv * 0.24 + 18000), ap: r2(sv * 0.16 + 9000), buy: r2(sv * 0.58), inv: 597496.65 + p * 113.2, delta: (prev - 1) * 100, R };
-  }
-  function labelFor(p, i, n) {
-    if (p === 365) { const d = new Date(); d.setMonth(d.getMonth() - (n - 1 - i)); return d.toLocaleDateString("es-PE", { month: "short" }).replace(".", ""); }
-    const step = p === 90 ? 7 : 1; const d = new Date(Date.now() - (n - 1 - i) * step * 864e5);
-    return d.toLocaleDateString("es-PE", { day: "numeric", month: "short" }).replace(".", "");
-  }
-  function renderDash(animate = true) {
-    const p = dash.p, D = dashData(p), lbl = p === 365 ? "últimos 12 meses" : `últimos ${p} días`;
-    $("#dashDate").textContent = new Date().toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " · Empresa de ejemplo";
-    $("#dashSummary").innerHTML = `Las ventas entregadas en ${lbl} suman <b>${S(D.sales)}</b>. El saldo por cobrar es <b>${S(D.ar)}</b> y hay <b>${repItems.length}</b> productos bajo el mínimo.`;
-    const k = [
-      ["Ventas entregadas", D.sales, D.delta], ["Cobros de ventas", D.coll, D.delta - 2.1], ["Compras recibidas", D.buy, 3.1],
-      ["Por cobrar", D.ar, null, "Saldo actual"], ["Por pagar", D.ap, null, "Saldo actual"], ["Inventario al costo", D.inv, null, "Existencias actuales"],
-    ];
-    $("#kpis").innerHTML = k.map(([t, v, d, note]) => `<div class="kpi"><small>${t}</small><b class="num" data-to="${v}">${S(0)}</b><span class="kpi__d ${d == null ? "" : d >= 0 ? "up" : "down"}">${d == null ? note : (d >= 0 ? "▲ " : "▼ ") + Math.abs(d).toFixed(1) + " % vs. anterior"}</span></div>`).join("");
-    $$("#kpis b").forEach((b) => tween(0, +b.dataset.to, animate ? 1100 : 0, (v) => (b.textContent = Sk(v))));
-    drawChart(D, p, animate);
-    const fq = [["Cotizaciones", 148], ["Confirmadas", 112], ["Entregadas", 97]].map(([a, b]) => [a, Math.round(b * (p / 30) ** 0.82)]);
-    $("#funnel").innerHTML = fq.map(([t, v]) => `<div><span>${t}</span><span class="bar"><i style="width:0"></i></span><b>${ni.format(v)}</b></div>`).join("");
-    requestAnimationFrame(() => $$("#funnel i").forEach((i, j) => (i.style.width = (fq[j][1] / fq[0][1]) * 100 + "%")));
-    const pays = [["Transferencia", 0.52, "#5B4CF0"], ["Efectivo", 0.27, "#E2A93B"], ["Tarjeta", 0.16, "#17143A"], ["Otro", 0.05, "#C9C5E3"]];
-    const C = 2 * Math.PI * 46; let off = 0;
-    $("#donut").innerHTML = `<circle cx="60" cy="60" r="46" fill="none" stroke="#EEECF6" stroke-width="16"/>` + pays.map(([, f, col]) => { const s = `<circle cx="60" cy="60" r="46" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${f * C - 2} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`; off += f * C; return s; }).join("") + `<text x="60" y="57" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#7A7C86">COBRADO</text><text x="60" y="71" text-anchor="middle" font-family="Geist Mono" font-size="11" font-weight="600" fill="#121317">${Sk(D.coll).replace("S/ ", "")}</text>`;
-    $("#donutLegend").innerHTML = pays.map(([t, f, col]) => `<li><i style="background:${col}"></i><span>${t}</span><b>${(f * 100).toFixed(0)} %</b></li>`).join("");
-    const ag = [["Por vencer", 0.41], ["0–30 d", 0.33], ["31–60 d", 0.15], ["61–90 d", 0.07], ["+90 d", 0.04]];
-    $("#aging").innerHTML = ag.map(([t, f]) => `<div><b>${Sc(D.ar * f)}</b><span class="col" style="height:3px" data-h="${f / 0.41 * 100}"></span><small>${t}</small></div>`).join("");
-    requestAnimationFrame(() => $$("#aging .col").forEach((c) => (c.style.height = "calc(" + c.dataset.h + "% - 40px)")));
-    const shares = [0.19, 0.15, 0.12, 0.09, 0.07];
-    $("#rank").innerHTML = clientsTop.map((c, i) => `<li><span>${c}</span><b>${Sk(D.sales * shares[i])}</b><span class="bar"><i style="width:0" data-w="${shares[i] / shares[0] * 100}"></i></span></li>`).join("");
-    requestAnimationFrame(() => $$("#rank i").forEach((i) => (i.style.width = i.dataset.w + "%")));
-    const wh = [["Almacén Central · Lima", 0.58, 72], ["Sucursal Norte · Trujillo", 0.27, 48], ["Tienda Miraflores", 0.15, 31]];
-    $("#wh").innerHTML = wh.map(([t, f, u]) => `<div><p><span>${t}</span><b>${Sk(D.inv * f)}</b></p><span class="bar"><i style="width:0" data-w="${u}"></i></span><small>${u} % de ocupación</small></div>`).join("");
-    requestAnimationFrame(() => $$("#wh i").forEach((i) => (i.style.width = i.dataset.w + "%")));
-  }
-  function drawChart(D, p, animate) {
-    const el = $("#chartMain"), W = el.clientWidth || 640, H = el.clientHeight || 260, pl = 46, pr = 10, pt = 12, pb = 26;
-    const max = Math.max(...D.series.map((s) => s.v)) * 1.12, n = D.series.length;
-    const x = (i) => pl + (i / (n - 1)) * (W - pl - pr), y = (v) => pt + (1 - v / max) * (H - pt - pb);
-    const path = (k) => D.series.map((s, i) => { const X = x(i), Y = y(s[k]); if (!i) return `M${X},${Y}`; const px = x(i - 1), py = y(D.series[i - 1][k]), cx = (px + X) / 2; return `C${cx},${py} ${cx},${Y} ${X},${Y}`; }).join("");
-    const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => { const v = max * f, Y = y(v); return `<line x1="${pl}" x2="${W - pr}" y1="${Y}" y2="${Y}"/><text x="${pl - 8}" y="${Y + 3}" text-anchor="end">${v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : (v / 1e3).toFixed(0) + "k"}</text>`; }).join("");
-    const every = Math.ceil(n / Math.max(3, Math.min(7, Math.floor(W / 95))));
-    const xl = D.series.map((s, i) => (i % every === 0 || i === n - 1) ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${labelFor(p, i, n)}</text>` : "").join("");
-    const a = path("v");
-    el.querySelector("svg")?.remove();
-    el.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Gráfico de ventas y cobros"><defs><linearGradient id="gA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5B4CF0" stop-opacity=".22"/><stop offset="1" stop-color="#5B4CF0" stop-opacity="0"/></linearGradient><clipPath id="clipR"><rect x="0" y="0" width="${animate && !RM ? 0 : W}" height="${H}"/></clipPath></defs><g class="grid ax">${grid}${xl}</g><g clip-path="url(#clipR)"><path class="a-area" d="${a}L${x(n - 1)},${H - pb}L${pl},${H - pb}Z"/><path class="a-line" d="${a}"/><path class="b-line" d="${path("c")}"/></g><line class="hov" y1="${pt}" y2="${H - pb}" x1="-10" x2="-10"/><circle class="pt pa" r="4.5" stroke="#5B4CF0" cx="-10" cy="-10"/><circle class="pt pb" r="4" stroke="#E2A93B" cx="-10" cy="-10"/></svg>`);
-    const svg = el.querySelector("svg");
-    if (animate && !RM) { const rc = svg.querySelector("#clipR rect"); tween(0, W, 1300, (v) => rc.setAttribute("width", v)); }
-    const tip = $("#tip"), hov = svg.querySelector(".hov"), pa = svg.querySelector(".pa"), pbb = svg.querySelector(".pb");
-    const move = (ev) => {
-      const r = svg.getBoundingClientRect(), cx = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) * (W / r.width);
-      const i = Math.max(0, Math.min(n - 1, Math.round(((cx - pl) / (W - pl - pr)) * (n - 1)))), s = D.series[i];
-      hov.setAttribute("x1", x(i)); hov.setAttribute("x2", x(i));
-      pa.setAttribute("cx", x(i)); pa.setAttribute("cy", y(s.v)); pbb.setAttribute("cx", x(i)); pbb.setAttribute("cy", y(s.c));
-      el.classList.add("is-hover"); tip.hidden = false; tip.style.left = (x(i) / W) * r.width + "px"; tip.style.top = (y(s.v) / H) * r.height + "px";
-      tip.innerHTML = `<div style="opacity:.7;margin-bottom:2px">${labelFor(p, i, n)}</div><div><i style="background:#8C80FF"></i>Ventas <b>${S(s.v)}</b></div><div><i style="background:#E2A93B"></i>Cobrado <b>${S(s.c)}</b></div>`;
-    };
-    svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
-    svg.addEventListener("pointerleave", () => { el.classList.remove("is-hover"); tip.hidden = true; hov.setAttribute("x1", -10); hov.setAttribute("x2", -10); pa.setAttribute("cx", -10); pbb.setAttribute("cx", -10); });
-  }
-  function renderRep() {
-    $("#repTable tbody").innerHTML = repItems.map(([n, c, w, av, mn, cost], i) => {
-      const sug = mn * 2 - av, cov = Math.round((av / mn) * 100);
-      return `<tr><td><input type="checkbox" checked data-i="${i}" aria-label="Seleccionar ${n}"></td><td>${n}<small>${c}</small></td><td>${w}</td><td class="r num">${av}</td><td class="r num">${mn}</td><td><span class="cov" style="--w:${Math.max(4, cov)}%;--c:${cov < 30 ? "var(--bad)" : "var(--warn)"}"><i></i><span>${cov} %</span></span></td><td class="r num">${sug}</td><td class="r num">${S(sug * cost)}</td></tr>`;
-    }).join("");
-    $("#repCount").textContent = repItems.length + " productos";
-  }
-  renderRep();
-  $("#repAll").addEventListener("change", (e) => $$("#repTable tbody input").forEach((c) => (c.checked = e.target.checked)));
-  $("#exportCsv").addEventListener("click", () => {
-    const rows = [["Producto", "Código", "Almacén", "Disponible", "Mínimo", "Sugerido", "Costo estimado"]].concat(repItems.map(([n, c, w, av, mn, cost]) => [n, c, w, av, mn, mn * 2 - av, (cost * (mn * 2 - av)).toFixed(2)]));
-    const csv = "﻿" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\r\n");
-    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })), download: "reposicion_requerida_daconix.csv" });
-    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  });
-  $("#prepBuy").addEventListener("click", () => {
-    const sel = $$("#repTable tbody input:checked").map((c) => repItems[+c.dataset.i]);
-    const tot = sel.reduce((a, [, , , av, mn, cost]) => a + (mn * 2 - av) * cost, 0);
-    const n = $("#repNote"); n.innerHTML = sel.length ? `<b style="color:var(--ok)">✓ Borrador de orden OC-000${318 + Math.floor(Math.random() * 40)} creado</b> con ${sel.length} productos por ${S(tot)}. El stock no cambia hasta la recepción.` : "Selecciona al menos un producto.";
-    hit(n.closest(".panel"), "is-hit", 900);
-  });
-  $$("#dashTabs button").forEach((b) => b.addEventListener("click", () => { $$("#dashTabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b))); dash.p = +b.dataset.p; renderDash(true); }));
-  renderDash(false);
-  once($("#dash"), () => renderDash(true), 0.2);
-  let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => drawChart(dashData(dash.p), dash.p, false), 200); });
 
   /* =========================================================
      MÓDULOS
@@ -314,7 +147,7 @@
   const setRole = (k) => { $$("#roles button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.r === k))); const m = ROLES[k][1]; $("#perm").innerHTML = AREAS.map((a, i) => `<div class="${PL[m[i]][0]}">${a}<span>${PL[m[i]][1]}</span></div>`).join(""); };
   $("#roles").addEventListener("click", (e) => { const b = e.target.closest("button"); b && setRole(b.dataset.r); });
   setRole("Ventas");
-  const AU = [["MQ", "M. Quispe", "Entregó venta V-002418", "Ventas"], ["RS", "R. Salazar", "Recibió OC-000317 · parcial 30/50", "Compras"], ["AH", "A. Huamán", "Cerró caja · Tienda Miraflores · cuadra", "Caja"], ["LP", "L. Paredes", "Bloqueó período octubre 2026", "Contabilidad"], ["MQ", "M. Quispe", "Registró cobro S/ 4,280.00", "Ventas"], ["JT", "J. Torres", "Aprobó traslado masivo · 14 productos", "Inventario"], ["LP", "L. Paredes", "Concilió extracto BCP · 38 movimientos", "Bancos"], ["AD", "Administrador", "Cambió permisos del rol Caja", "Roles"], ["RS", "R. Salazar", "Importó 1,240 productos · 12 por corregir", "Productos"]];
+  const AU = [["VQ", "V. Quispe", "Entregó venta V-002418", "Ventas"], ["DS", "D. Salazar", "Recibió OC-000317 · parcial 30/50", "Compras"], ["RH", "R. Huamán", "Cerró caja · Tienda Surco · cuadra", "Caja"], ["LP", "L. Paredes", "Bloqueó período octubre 2026", "Contabilidad"], ["VQ", "V. Quispe", "Registró cobro S/ 4,280.00", "Ventas"], ["JT", "J. Torres", "Aprobó traslado masivo · 14 productos", "Inventario"], ["LP", "L. Paredes", "Concilió extracto bancario · 38 movimientos", "Bancos"], ["AD", "Administrador", "Cambió permisos del rol Caja", "Roles"], ["DS", "D. Salazar", "Importó 1,240 productos · 12 por corregir", "Productos"]];
   const audit = $("#audit"); let ai = 0;
   const pushAudit = () => { const [av, u, a, m] = AU[ai++ % AU.length]; const li = document.createElement("li"); li.innerHTML = `<span class="av">${av}</span><div><b>${a}</b><small>${u} · ${m}</small></div><span class="t">${new Date().toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" })}</span>`; audit.prepend(li); while (audit.children.length > 7) audit.lastChild.remove(); };
   for (let i = 0; i < 6; i++) pushAudit();
