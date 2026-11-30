@@ -38,6 +38,7 @@
 <link rel="stylesheet" href="assets/planes.css">
 <link rel="stylesheet" href="assets/legal.css">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/descargar.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -56,6 +57,7 @@
       <a href="#control">Control</a>
       <a href="#porque">Por qué DACONIX</a>
       <a href="#faq">Preguntas</a>
+      <a href="#descargar" data-descargar>Descargar</a>
     </nav>
     <div class="nav__cta">
       <a class="btn btn--ghost btn--sm" href="https://daconix-os.onrender.com/login" rel="noopener">Ingresar</a>
@@ -64,7 +66,7 @@
     <button class="nav__burger" aria-label="Abrir menú" aria-expanded="false" id="burger"><span></span><span></span></button>
   </div>
   <div class="nav__sheet" id="sheet" hidden>
-    <a href="#recorridos">Recorridos</a><a href="#planes">Planes</a><a href="#modulos">Módulos</a><a href="#control">Control</a><a href="#porque">Por qué DACONIX</a><a href="#faq">Preguntas</a>
+    <a href="#recorridos">Recorridos</a><a href="#planes">Planes</a><a href="#modulos">Módulos</a><a href="#control">Control</a><a href="#porque">Por qué DACONIX</a><a href="#faq">Preguntas</a><a href="#descargar" data-descargar>Descargar</a>
     <a class="btn btn--ink js-wa" data-msg="Hola, quiero agendar una demo ejecutiva de DACONIX OS." href="#">Agendar demo ejecutiva</a>
   </div>
 </header>
@@ -80,6 +82,7 @@
       <p class="hero__lead">Ventas, compras, inventario en varios almacenes, caja, bancos y contabilidad trabajan sobre los mismos movimientos. Cuando tu equipo entrega un pedido, el stock baja, la cartera se actualiza y el asiento se escribe solo.</p>
       <div class="hero__actions">
         <a class="btn btn--ink btn--lg" href="#recorridos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg> Ver el ERP en acción</a>
+        <button type="button" class="btn btn--gold btn--lg" data-descargar>Descargar</button>
         <a class="btn btn--line btn--lg js-wa" data-msg="Hola, quiero una cotización de DACONIX OS para mi empresa." href="#">Cotizar por WhatsApp</a>
       </div>
       <dl class="hero__facts">
@@ -453,5 +456,22 @@
 <script src="assets/legal.js"></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/recorridos.js" defer></script>
+<dialog class="dlw" id="descargarVentana" aria-labelledby="dlwTitulo">
+  <div class="dlw__head">
+    <div>
+      <h2 id="dlwTitulo">Descargar DACONIX OS</h2>
+      <p>Elige tu equipo.</p>
+    </div>
+    <button type="button" class="dlw__x" aria-label="Cerrar">×</button>
+  </div>
+  <div class="dlw__grid">
+    <button type="button" class="dlw__tile" data-os="windows" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A78D4" d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg><b>Windows</b><span>PC y laptop</span></button>
+    <button type="button" class="dlw__tile" data-os="android" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#3DDC84" stroke-width="1.3" stroke-linecap="round"><path d="M7.2 8.2 5.4 5.1M16.8 8.2l1.8-3.1"/></g><path fill="#3DDC84" d="M1.5 18a10.5 10.5 0 0 1 21 0z"/><circle cx="7.4" cy="13.8" r="1.15" fill="#fff"/><circle cx="16.6" cy="13.8" r="1.15" fill="#fff"/></svg><b>Android</b><span>Celular y tablet</span></button>
+    <button type="button" class="dlw__tile" data-os="iphone" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.4 2-3.5 2.1-3.6a4.5 4.5 0 0 0-3.6-1.9c-1.5-.2-3 .9-3.700.9s-2-.9-3.2-.9a4.8 4.8 0 0 0-4 2.5c-1.700 3-.4 7.400 1.2 9.800.8 1.2 1.8 2.5 3.100 2.4s1.700-.8 3.2-.8 1.9.8 3.200.8 2.2-1.2 3-2.4a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.700-4zM14 5.600a4.300 4.300 0 0 0 1-3.100 4.400 4.400 0 0 0-2.900 1.500 4.100 4.100 0 0 0-1 3 3.700 3.700 0 0 0 2.900-1.400z"/></svg><b>iPhone</b><span>y iPad</span></button>
+    <button type="button" class="dlw__tile" data-os="mac" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.4 2-3.5 2.1-3.6a4.5 4.5 0 0 0-3.6-1.9c-1.5-.2-3 .9-3.700.9s-2-.9-3.2-.9a4.8 4.8 0 0 0-4 2.5c-1.700 3-.4 7.400 1.2 9.800.8 1.2 1.8 2.5 3.100 2.4s1.700-.8 3.2-.8 1.9.8 3.200.8 2.2-1.2 3-2.4a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.700-4zM14 5.600a4.300 4.300 0 0 0 1-3.100 4.400 4.400 0 0 0-2.900 1.500 4.100 4.100 0 0 0-1 3 3.700 3.700 0 0 0 2.900-1.400z"/></svg><b>Mac</b><span>macOS</span></button>
+  </div>
+  <div class="dlw__info" aria-live="polite" hidden></div>
+</dialog>
+<script src="assets/descargar.js" defer></script>
 </body>
 </html>
