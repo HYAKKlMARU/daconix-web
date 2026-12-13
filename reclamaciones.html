@@ -23,7 +23,7 @@
 <h1>Libro de Reclamaciones</h1>
 <p class="fecha">Última actualización: 26 de noviembre de 2026</p>
 
-<p>Conforme al Código de Protección y Defensa del Consumidor, este establecimiento cuenta con un Libro de Reclamaciones virtual a tu disposición.</p>
+<p id="disponibilidad">El registro en línea está en preparación. Consulta su disponibilidad antes de enviar tus datos.</p>
 <p>Proveedor: <span class="dato" data-empresa="razonSocial">[completar: razón social]</span>, con RUC <span class="dato" data-empresa="ruc">[completar: RUC]</span> y domicilio en <span class="dato" data-empresa="domicilio">[completar: domicilio fiscal]</span>.</p>
 <p class="aviso" id="modo" hidden></p>
 <form class="rec" id="rec">
@@ -91,6 +91,8 @@
   var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var modo = document.getElementById('modo'), estado = document.getElementById('estado');
   var activo = !!(window.DACONIX_READINESS && window.DACONIX_READINESS.complaintReadiness(e).ready);
+  var disponibilidad = document.getElementById('disponibilidad');
+  if (disponibilidad && activo) disponibilidad.textContent = 'Completa el formulario para enviar un reclamo o una queja.';
   if (!activo) {
     modo.hidden = false;
     if (local) modo.textContent = 'Modo de prueba: las hojas no se registran ni se envían. Falta conectar el servidor antes de publicar.';
@@ -121,11 +123,12 @@
     var d = Object.fromEntries(new FormData(form));
     if (!activo) { if (local) hoja(d, 'MUESTRA-000001'); return; }
     var btn = document.getElementById('enviar'); btn.disabled = true; estado.hidden = true;
-    fetch(e.reclamosEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+    var controller = new AbortController(), timeout = setTimeout(function () { controller.abort(); }, 20000);
+    fetch(e.reclamosEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), redirect: 'error', credentials: 'omit', signal: controller.signal })
       .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function (r) { if (!r.codigo) throw new Error(); hoja(d, r.codigo); form.reset(); })
-      .catch(function () { estado.hidden = false; estado.textContent = 'No se pudo registrar. Tus datos siguen en el formulario; inténtalo de nuevo.'; })
-      .then(function () { btn.disabled = false; });
+      .then(function (r) { if (!r || typeof r.codigo !== 'string' || !r.codigo.trim() || r.codigo.length > 128 || /[\x00-\x1f\x7f]/.test(r.codigo)) throw new Error(); hoja(d, r.codigo.trim()); form.reset(); })
+      .catch(function () { estado.hidden = false; estado.textContent = 'No se pudo confirmar el registro. Tus datos siguen en esta página. Si ya intentaste enviarlo, consulta con atención antes de repetir el envío.'; })
+      .finally(function () { clearTimeout(timeout); btn.disabled = false; });
   });
 })();
 </script>

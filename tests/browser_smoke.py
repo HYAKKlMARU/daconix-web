@@ -1,32 +1,62 @@
 """Serve local files at a simulated public origin; no real form submission."""
 import argparse
 import json
+from contextlib import contextmanager
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--base', default='http://127.0.0.1:8768')
+parser.add_argument('--base')
 parser.add_argument('--browser', required=True)
 args = parser.parse_args()
 requests = []
 errors = []
+company_override = {'reclamosEndpoint': 'https://receiver.example.test/reclamos'}
+receipt = {'codigo': {}}
 
-with sync_playwright() as playwright:
+@contextmanager
+def local_server(base):
+    if base:
+        yield base
+        return
+    class Handler(SimpleHTTPRequestHandler):
+        def __init__(self, *handler_args, **kwargs):
+            super().__init__(*handler_args, directory=str(Path(__file__).resolve().parent.parent), **kwargs)
+        def log_message(self, *_args):
+            pass
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield 'http://127.0.0.1:' + str(server.server_port)
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+with local_server(args.base) as base, sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=args.browser, headless=True)
     page = browser.new_page()
 
     def route_request(route):
         url = urlsplit(route.request.url)
         if url.hostname == 'public.example.test':
-            with urlopen(args.base + url.path, timeout=10) as response:
+            with urlopen(base + url.path, timeout=10) as response:
                 body = response.read()
                 if url.path == '/assets/empresa.js':
-                    body += b"\nwindow.EMPRESA.reclamosEndpoint = 'https://receiver.example.test/reclamos';"
+                    body += ('\nObject.assign(window.EMPRESA, ' + json.dumps(company_override) + ');').encode()
                 route.fulfill(status=200, body=body, content_type=response.headers.get('Content-Type', 'text/plain'))
         elif url.hostname == 'receiver.example.test':
-            requests.append(route.request.method)
-            route.fulfill(status=500, body='synthetic receiver must not be called')
+            headers = {'Access-Control-Allow-Origin': 'https://public.example.test', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type'}
+            if route.request.method == 'OPTIONS':
+                route.fulfill(status=204, headers=headers)
+            else:
+                requests.append(route.request.method)
+                route.fulfill(status=200, headers=headers, content_type='application/json', body=json.dumps(receipt))
         else:
             route.abort()
 
@@ -39,6 +69,26 @@ with sync_playwright() as playwright:
     page.locator('#rec').evaluate("form => form.dispatchEvent(new Event('submit', {bubbles:true, cancelable:true}))")
     assert not requests, requests
     assert not errors, errors
+
+    company_override.update({'razonSocial': 'Empresa ficticia', 'ruc': '20123456789', 'domicilio': 'Dirección ficticia', 'correo': 'test@example.invalid', 'reclamosProduccionConfirmada': True})
+    page.reload(wait_until='networkidle')
+    for field, value in {'nombre': 'Consumidor ficticio', 'numDoc': '00000000', 'domicilio': 'Dirección ficticia', 'telefono': '000000000', 'correo': 'test@example.invalid', 'descripcion': 'Servicio ficticio', 'detalle': 'Prueba local', 'pedido': 'Respuesta de prueba'}.items():
+        page.locator('[name="' + field + '"]').fill(value)
+    page.locator('[name="acepta"]').check()
+    page.locator('#enviar').click()
+    page.wait_for_function("!document.getElementById('estado').hidden && !document.getElementById('enviar').disabled")
+    assert 'confirmar' in page.locator('#estado').inner_text()
+    assert page.locator('[name="nombre"]').input_value() == 'Consumidor ficticio'
+    assert page.locator('#hoja').is_hidden()
+    assert len(requests) == 1
+
+    receipt = {'codigo': 'PRUEBA-LOCAL-0001'}
+    page.locator('#enviar').click()
+    page.wait_for_function("!document.getElementById('hoja').hidden && !document.getElementById('enviar').disabled")
+    assert 'PRUEBA-LOCAL-0001' in page.locator('#hoja').inner_text()
+    assert page.locator('[name="nombre"]').input_value() == ''
+    assert len(requests) == 2
+    assert not errors, errors
     browser.close()
 
-print(json.dumps({'publicFormDisabled': True, 'receiverRequests': len(requests), 'pageErrors': len(errors)}))
+print(json.dumps({'incompleteProviderBlocked': True, 'invalidReceiptPreservesInput': True, 'validSyntheticReceiptDisplayed': True, 'syntheticPosts': len(requests), 'pageErrors': len(errors)}))

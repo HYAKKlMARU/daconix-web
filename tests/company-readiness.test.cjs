@@ -44,3 +44,54 @@ test('the published form cannot POST when a URL is set but the provider is incom
   assert.equal(button.disabled, true);
   assert.equal(mode.hidden, false);
 });
+
+for (const receipt of [{ codigo: 123 }, { codigo: {} }, { codigo: ' ' }, { codigo: 'bad\ncode' }, { codigo: 'x'.repeat(129) }]) {
+  test('the form preserves input and rejects an invalid receipt: ' + JSON.stringify(receipt), async () => {
+    const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path');
+    const html = fs.readFileSync(path.join(__dirname, '../reclamaciones.html'), 'utf8');
+    const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
+    let submit, resets = 0, receiptAttempts = 0, sentOptions;
+    const button = {}, mode = {}, state = {};
+    const form = { querySelectorAll: () => [button], addEventListener: (_name, fn) => { submit = fn; }, reset: () => { resets++; } };
+    vm.runInNewContext(script, {
+      window: { EMPRESA: complete(), DACONIX_READINESS: { complaintReadiness } },
+      location: { protocol: 'https:', hostname: 'daconix-web.onrender.com' },
+      document: { getElementById: id => ({ rec: form, modo: mode, estado: state, enviar: button })[id], createElement: () => { receiptAttempts++; throw Error('Must not display an invalid receipt'); } },
+      FormData: class { *[Symbol.iterator]() { yield ['nombre', 'synthetic']; } },
+      AbortController, setTimeout, clearTimeout,
+      fetch: (_url, options) => { sentOptions = options; return Promise.resolve({ ok: true, json: () => Promise.resolve(receipt) }); }
+    });
+    submit({ preventDefault() {} });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(receiptAttempts, 0);
+    assert.equal(resets, 0);
+    assert.equal(state.hidden, false);
+    assert.match(state.textContent, /confirmar/);
+    assert.equal(button.disabled, false);
+    assert.equal(sentOptions.redirect, 'error');
+    assert.equal(sentOptions.credentials, 'omit');
+    assert.ok(sentOptions.signal);
+  });
+}
+
+test('a timed out submission preserves input, releases the button and does not retry automatically', async () => {
+  const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '../reclamaciones.html'), 'utf8');
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
+  let submit, deadline, cleared = false, requests = 0, resets = 0;
+  const button = {}, state = {};
+  const form = { querySelectorAll: () => [button], addEventListener: (_name, fn) => { submit = fn; }, reset: () => { resets++; } };
+  vm.runInNewContext(script, {
+    window: { EMPRESA: complete(), DACONIX_READINESS: { complaintReadiness } },
+    location: { protocol: 'https:', hostname: 'public.example.test' },
+    document: { getElementById: id => ({ rec: form, modo: {}, estado: state, enviar: button })[id] },
+    FormData: class { *[Symbol.iterator]() { yield ['nombre', 'synthetic']; } },
+    AbortController,
+    setTimeout: (callback, milliseconds) => { assert.equal(milliseconds, 20000); deadline = callback; return 123; },
+    clearTimeout: id => { assert.equal(id, 123); cleared = true; },
+    fetch: (_url, options) => { requests++; return new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(Error('synthetic timeout')))); }
+  });
+  submit({ preventDefault() {} });assert.equal(button.disabled, true);deadline();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(requests, 1);assert.equal(resets, 0);assert.equal(button.disabled, false);assert.equal(state.hidden, false);assert.equal(cleared, true);
+});
