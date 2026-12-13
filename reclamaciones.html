@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Libro de Reclamaciones · DACONIX OS</title>
-<meta name="description" content="Libro de Reclamaciones virtual de DACONIX OS, conforme al Código de Protección y Defensa del Consumidor.">
+<meta name="description" content="Consulta el canal de reclamaciones de DACONIX OS y su disponibilidad.">
 <link rel="canonical" href="https://daconix-web.onrender.com/reclamaciones.html">
 <meta name="theme-color" content="#100E24">
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
@@ -83,18 +83,19 @@
   </div>
 </footer>
 <script src="assets/empresa.js"></script>
+<script src="assets/company-readiness.js"></script>
 <script src="assets/legal.js"></script>
 <script>
 (function () {
   var e = window.EMPRESA || {}, form = document.getElementById('rec');
   var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var modo = document.getElementById('modo'), estado = document.getElementById('estado');
-  var activo = !!e.reclamosEndpoint;
+  var activo = !!(window.DACONIX_READINESS && window.DACONIX_READINESS.complaintReadiness(e).ready);
   if (!activo) {
     modo.hidden = false;
     if (local) modo.textContent = 'Modo de prueba: las hojas no se registran ni se envían. Falta conectar el servidor antes de publicar.';
     else {
-      modo.textContent = 'El registro en línea no está disponible por el momento. Comunícate por WhatsApp +51 999 707 530 para registrar tu reclamo o queja.';
+      modo.textContent = 'El registro en línea no está disponible por el momento. Comunícate por WhatsApp +51 999 707 530 para recibir asistencia.';
       form.querySelectorAll('fieldset, #enviar').forEach(function (n) { n.disabled = true; });
     }
   }
