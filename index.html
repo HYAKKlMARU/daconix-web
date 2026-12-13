@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="assets/legal.css">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/descargar.css">
+<link rel="stylesheet" href="assets/rubros.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -146,6 +147,24 @@
       <p class="sub">Capturas reales de DACONIX OS tomadas paso a paso en la demo, con una empresa de ejemplo. Cuatro recorridos cortos: dale play o salta al paso que te interese.</p>
     </div>
 
+    <section class="sector-demo" aria-labelledby="sector-title">
+      <h3 id="sector-title">Empieza por tu tipo de negocio</h3>
+      <p>Elige el problema que quieres revisar. Usamos los recorridos reales de la demo, con datos ficticios.</p>
+      <div class="sector-options" role="group" aria-label="Tipo de negocio para la demostración">
+        <button type="button" data-sector="ferreteria" aria-pressed="true">Ferreterías</button>
+        <button type="button" data-sector="distribucion" aria-pressed="false">Distribuidoras</button>
+        <button type="button" data-sector="repuestos" aria-pressed="false">Repuestos</button>
+      </div>
+      <div class="sector-detail" aria-live="polite" aria-atomic="true">
+        <h4 id="sector-heading">Que no te falte lo que más vendes</h4>
+        <p id="sector-description">Revisa mínimos por almacén, prepara la compra y comprueba cómo la recepción actualiza las existencias.</p>
+      </div>
+      <div class="sector-actions">
+        <button type="button" id="sector-tour" data-rc="1,0">Ver reposición y compras</button>
+        <a id="sector-contact" class="js-wa" data-msg="Hola, quiero una demo de DACONIX para mi ferretería." href="#">Pedir una demo para mi negocio</a>
+      </div>
+      <small>Las capturas son de la empresa de ejemplo. En la reunión validamos tu catálogo, tus almacenes y el alcance que necesitas. SUNAT todavía no está incluida.</small>
+    </section>
     <div class="rc__player" id="rc" data-state="paused">
       <aside class="rc__chapters" id="rcChapters" aria-label="Recorridos y pasos"></aside>
       <div class="rc__main">
@@ -433,6 +452,7 @@
       <div><h3>Ayuda</h3><ul><li><a href="#faq" >Preguntas frecuentes</a></li><li><a href="#porque" >Por qué DACONIX</a></li><li><a href="https://wa.me/51999707530?text=Hola%2C%20quiero%20agendar%20una%20demo%20ejecutiva%20de%20DACONIX%20OS." target="_blank" rel="noopener">Agendar demo</a></li><li><a href="https://wa.me/51999707530?text=Hola%2C%20tengo%20una%20consulta%20sobre%20DACONIX%20OS." target="_blank" rel="noopener">Soporte por WhatsApp</a></li></ul></div>
       <div><h3>Legal</h3><ul><li><a href="terminos.html" >Términos y condiciones</a></li><li><a href="privacidad.html" >Política de privacidad</a></li><li><a href="cookies.html" >Política de cookies</a></li><li><a href="reclamaciones.html" >Libro de Reclamaciones</a></li></ul></div>
       <div class="bigfoot__about">
+        <p><a href="https://www.linkedin.com/company/daconix-os/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://web.facebook.com/people/Daconix-OS/61597152423177/" target="_blank" rel="noopener noreferrer">Facebook</a></p>
         <p>DACONIX OS es un ERP que une ventas, compras, inventario, caja, bancos y contabilidad sobre los mismos movimientos, en soles.</p>
         <p><a href="https://wa.me/51999707530?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20DACONIX%20OS." target="_blank" rel="noopener">WhatsApp +51 999 707 530</a></p>
         <a class="libro" href="reclamaciones.html">
@@ -457,6 +477,7 @@
 <script src="assets/analitica.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/recorridos.js" defer></script>
+<script src="assets/rubros.js" defer></script>
 <dialog class="dlw" id="descargarVentana" aria-labelledby="dlwTitulo">
   <div class="dlw__head">
     <div>
