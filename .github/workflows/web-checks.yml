@@ -10,5 +10,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24.22.1
-      - run: node --test tests/company-readiness.test.cjs
+      - run: node --test tests/company-readiness.test.cjs tests/claims-client.test.cjs
       - run: node scripts/check-readiness.cjs

@@ -1,6 +1,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { complaintReadiness } = require('../assets/company-readiness.js');
+const claims = require('../assets/claims-client.js');
+function browserWindow(company) {
+  const stored = new Map();
+  return { EMPRESA: company, DACONIX_READINESS: { complaintReadiness }, DACONIX_CLAIMS: claims, crypto: require('node:crypto').webcrypto,
+    sessionStorage: { getItem: key => stored.get(key) || null, setItem: (key, value) => stored.set(key, value), removeItem: key => stored.delete(key) } };
+}
 const complete = () => ({ razonSocial: 'Empresa ficticia de pruebas', ruc: '20123456789', domicilio: 'Dirección ficticia', correo: 'test@example.invalid', reclamosEndpoint: 'https://receptor.example.invalid/reclamos', reclamosProduccionConfirmada: true });
 
 test('incomplete or malformed provider identity cannot enable collection', () => {
@@ -33,7 +39,7 @@ test('the published form cannot POST when a URL is set but the provider is incom
   const button = {}, mode = {}, state = {};
   const form = { querySelectorAll: () => [button], addEventListener: (_name, fn) => { submit = fn; } };
   vm.runInNewContext(script, {
-    window: { EMPRESA: { reclamosEndpoint: complete().reclamosEndpoint }, DACONIX_READINESS: { complaintReadiness } },
+    window: browserWindow({ reclamosEndpoint: complete().reclamosEndpoint }),
     location: { protocol: 'https:', hostname: 'daconix-web.onrender.com' },
     document: { getElementById: id => ({ rec: form, modo: mode, estado: state, enviar: button })[id] },
     FormData: class { *[Symbol.iterator]() {} },
@@ -54,12 +60,12 @@ for (const receipt of [{ codigo: 123 }, { codigo: {} }, { codigo: ' ' }, { codig
     const button = {}, mode = {}, state = {};
     const form = { querySelectorAll: () => [button], addEventListener: (_name, fn) => { submit = fn; }, reset: () => { resets++; } };
     vm.runInNewContext(script, {
-      window: { EMPRESA: complete(), DACONIX_READINESS: { complaintReadiness } },
+      window: browserWindow(complete()),
       location: { protocol: 'https:', hostname: 'daconix-web.onrender.com' },
       document: { getElementById: id => ({ rec: form, modo: mode, estado: state, enviar: button })[id], createElement: () => { receiptAttempts++; throw Error('Must not display an invalid receipt'); } },
       FormData: class { *[Symbol.iterator]() { yield ['nombre', 'synthetic']; } },
       AbortController, setTimeout, clearTimeout,
-      fetch: (_url, options) => { sentOptions = options; return Promise.resolve({ ok: true, json: () => Promise.resolve(receipt) }); }
+      fetch: (_url, options) => { sentOptions = options; return Promise.resolve({ status: 201, json: () => Promise.resolve(receipt) }); }
     });
     submit({ preventDefault() {} });
     await new Promise(resolve => setImmediate(resolve));
@@ -82,7 +88,7 @@ test('a timed out submission preserves input, releases the button and does not r
   const button = {}, state = {};
   const form = { querySelectorAll: () => [button], addEventListener: (_name, fn) => { submit = fn; }, reset: () => { resets++; } };
   vm.runInNewContext(script, {
-    window: { EMPRESA: complete(), DACONIX_READINESS: { complaintReadiness } },
+    window: browserWindow(complete()),
     location: { protocol: 'https:', hostname: 'public.example.test' },
     document: { getElementById: id => ({ rec: form, modo: {}, estado: state, enviar: button })[id] },
     FormData: class { *[Symbol.iterator]() { yield ['nombre', 'synthetic']; } },

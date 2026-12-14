@@ -84,6 +84,7 @@
 </footer>
 <script src="assets/empresa.js"></script>
 <script src="assets/company-readiness.js"></script>
+<script src="assets/claims-client.js"></script>
 <script src="assets/legal.js"></script>
 <script>
 (function () {
@@ -91,6 +92,11 @@
   var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var modo = document.getElementById('modo'), estado = document.getElementById('estado');
   var activo = !!(window.DACONIX_READINESS && window.DACONIX_READINESS.complaintReadiness(e).ready);
+  var submission;
+  if (activo) {
+    try { submission = window.DACONIX_CLAIMS.createSubmission({ endpoint: e.reclamosEndpoint, storage: window.sessionStorage, randomId: function () { return window.crypto.randomUUID(); } }); }
+    catch (_) { activo = false; }
+  }
   var disponibilidad = document.getElementById('disponibilidad');
   if (disponibilidad && activo) disponibilidad.textContent = 'Completa el formulario para enviar un reclamo o una queja.';
   if (!activo) {
@@ -105,30 +111,53 @@
     var dt = document.createElement('dt'), dd = document.createElement('dd');
     dt.textContent = t; dd.textContent = v || '-'; return [dt, dd];
   }
-  function hoja(d, codigo) {
+  function hoja(d, receipt) {
+    var codigo = receipt.codigo, proveedor = receipt.proveedor || e;
     var box = document.getElementById('hoja'), dl = document.createElement('dl');
     var h = document.createElement('h2'); h.textContent = 'Hoja de ' + d.tipo.toLowerCase() + ' ' + codigo; h.style.marginTop = 0;
-    [['Fecha', new Date().toLocaleString('es-PE')], ['Proveedor', (e.razonSocial || '[razón social]') + ', RUC ' + (e.ruc || '[RUC]')], ['Dirección', e.domicilio || '[domicilio]'],
+    [['Fecha de recepción', new Date(receipt.recibidoEn).toLocaleString('es-PE', { timeZone: 'America/Lima' })], ['Proveedor', (proveedor.razonSocial || '[razón social]') + ', RUC ' + (proveedor.ruc || '[RUC]')], ['Dirección', proveedor.domicilio || '[domicilio]'],
      ['Consumidor', d.nombre], ['Documento', d.tipoDoc + ' ' + d.numDoc], ['Domicilio', d.domicilio], ['Teléfono', d.telefono], ['Correo', d.correo], ['Apoderado', d.apoderado],
      ['Bien', d.tipoBien + ': ' + d.descripcion], ['Monto', d.monto ? 'S/ ' + d.monto : ''], [d.tipo, d.detalle], ['Pedido', d.pedido], ['Respuesta del proveedor', 'Pendiente']
     ].forEach(function (f) { dl.append.apply(dl, fila(f[0], f[1])); });
     var print = document.createElement('button'); print.type = 'button'; print.className = 'btn btn--line'; print.textContent = 'Imprimir o guardar PDF';
     print.onclick = function () { window.print(); };
     box.replaceChildren(h, dl, print);
+    if (activo) { var copy = document.createElement('p'); copy.textContent = 'No se ha enviado una copia por correo. Imprime o guarda esta hoja en PDF.'; box.appendChild(copy); }
     if (!activo) { var m = document.createElement('p'); m.textContent = 'MUESTRA: esta hoja no se registró.'; box.insertBefore(m, dl); }
     box.hidden = false; box.scrollIntoView({ behavior: 'smooth' });
   }
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var d = Object.fromEntries(new FormData(form));
-    if (!activo) { if (local) hoja(d, 'MUESTRA-000001'); return; }
+    if (!activo) { if (local) hoja(d, { codigo: 'MUESTRA-000001', recibidoEn: new Date().toISOString() }); return; }
     var btn = document.getElementById('enviar'); btn.disabled = true; estado.hidden = true;
     var controller = new AbortController(), timeout = setTimeout(function () { controller.abort(); }, 20000);
-    fetch(e.reclamosEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), redirect: 'error', credentials: 'omit', signal: controller.signal })
-      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function (r) { if (!r || typeof r.codigo !== 'string' || !r.codigo.trim() || r.codigo.length > 128 || /[\x00-\x1f\x7f]/.test(r.codigo)) throw new Error(); hoja(d, r.codigo.trim()); form.reset(); })
-      .catch(function () { estado.hidden = false; estado.textContent = 'No se pudo confirmar el registro. Tus datos siguen en esta página. Si ya intentaste enviarlo, consulta con atención antes de repetir el envío.'; })
-      .finally(function () { clearTimeout(timeout); btn.disabled = false; });
+    fetch(e.reclamosEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': submission.key() }, body: JSON.stringify(d), redirect: 'error', credentials: 'omit', signal: controller.signal })
+      .then(function (r) {
+        if (r.status === 201) return r.json();
+        return r.json().catch(function () { return {}; }).then(function (body) {
+          var error = new Error(); error.status = r.status;
+          if ((r.status === 400 || r.status === 409) && body && (typeof body.message === 'string' || Array.isArray(body.message))) {
+            var messages = Array.isArray(body.message) ? body.message.filter(function (message) { return typeof message === 'string'; }).join(' ') : body.message;
+            error.publicMessage = messages.replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 500);
+          }
+          throw error;
+        });
+      })
+      .then(function (r) {
+        if (!window.DACONIX_CLAIMS.validReceipt(r)) throw new Error();
+        hoja(d, r); form.reset();
+        try { submission.complete(); } catch (_) { activo = false; modo.hidden = false; modo.textContent = 'Tu registro está confirmado. No se pudo preparar otro envío en este navegador; conserva esta constancia y contacta con atención.'; }
+      })
+      .catch(function (error) {
+        estado.hidden = false;
+        if (error.status === 400) estado.textContent = error.publicMessage || 'Revisa los campos y la declaración del formulario. Conservamos tus datos y la clave de envío.';
+        else if (error.status === 409) estado.textContent = error.publicMessage || 'La clave de este envío ya corresponde a otra hoja. No se creó otra reclamación; consulta con atención antes de modificar o repetir los datos.';
+        else if (error.status === 503) estado.textContent = 'El registro en línea no está disponible por el momento. Conservamos tus datos; contacta con atención.';
+        else if (error.status === 429) estado.textContent = 'Se alcanzó el límite de envíos. Espera antes de reintentar; conservamos tus datos y la misma clave para evitar duplicados.';
+        else estado.textContent = 'No se pudo confirmar el registro. Tus datos siguen en esta página. Puedes reintentar sin cambiarlos: se conservará la misma clave para evitar duplicados.';
+      })
+      .finally(function () { clearTimeout(timeout); btn.disabled = !activo; });
   });
 })();
 </script>

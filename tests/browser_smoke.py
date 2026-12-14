@@ -14,6 +14,7 @@ parser.add_argument('--base')
 parser.add_argument('--browser', required=True)
 args = parser.parse_args()
 requests = []
+request_keys = []
 errors = []
 company_override = {'reclamosEndpoint': 'https://receiver.example.test/reclamos'}
 receipt = {'codigo': {}}
@@ -51,12 +52,13 @@ with local_server(args.base) as base, sync_playwright() as playwright:
                     body += ('\nObject.assign(window.EMPRESA, ' + json.dumps(company_override) + ');').encode()
                 route.fulfill(status=200, body=body, content_type=response.headers.get('Content-Type', 'text/plain'))
         elif url.hostname == 'receiver.example.test':
-            headers = {'Access-Control-Allow-Origin': 'https://public.example.test', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type'}
+            headers = {'Access-Control-Allow-Origin': 'https://public.example.test', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Idempotency-Key'}
             if route.request.method == 'OPTIONS':
                 route.fulfill(status=204, headers=headers)
             else:
                 requests.append(route.request.method)
-                route.fulfill(status=200, headers=headers, content_type='application/json', body=json.dumps(receipt))
+                request_keys.append(route.request.headers.get('idempotency-key'))
+                route.fulfill(status=201, headers=headers, content_type='application/json', body=json.dumps(receipt))
         else:
             route.abort()
 
@@ -82,12 +84,15 @@ with local_server(args.base) as base, sync_playwright() as playwright:
     assert page.locator('#hoja').is_hidden()
     assert len(requests) == 1
 
-    receipt = {'codigo': 'PRUEBA-LOCAL-0001'}
+    receipt = {'codigo': 'LR-2026-000001', 'recibidoEn': '2026-12-13T20:00:00.000Z', 'proveedor': {'razonSocial': 'Proveedor confirmado por servidor', 'ruc': '20999999981', 'domicilio': 'Dirección del servidor'}, 'repetido': True, 'respuesta': 'Pendiente', 'copiaCorreo': 'no_configurada'}
     page.locator('#enviar').click()
     page.wait_for_function("!document.getElementById('hoja').hidden && !document.getElementById('enviar').disabled")
-    assert 'PRUEBA-LOCAL-0001' in page.locator('#hoja').inner_text()
+    assert 'LR-2026-000001' in page.locator('#hoja').inner_text()
+    assert 'Proveedor confirmado por servidor' in page.locator('#hoja').inner_text()
+    assert 'No se ha enviado una copia por correo' in page.locator('#hoja').inner_text()
     assert page.locator('[name="nombre"]').input_value() == ''
     assert len(requests) == 2
+    assert request_keys[0] and request_keys[0] == request_keys[1]
     assert not errors, errors
     browser.close()
 
