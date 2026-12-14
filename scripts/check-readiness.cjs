@@ -1,0 +1,10 @@
+const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const { complaintReadiness } = require('../assets/company-readiness.js');
+const context = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../assets/empresa.js'), 'utf8'), context, { timeout: 1000 });
+const company = context.window.EMPRESA;
+const result = complaintReadiness(company);
+const pending = [...result.pending];
+for (const key of ['bancoDatos', 'condicionesBaja']) if (typeof company[key] !== 'string' || !company[key].trim()) pending.push(key);
+console.log(JSON.stringify({ commercialConfigurationComplete: pending.length === 0, pending, note: 'Validación de configuración; requiere revisión legal y aceptación del receptor real.' }, null, 2));
+if (process.argv.includes('--commercial') && pending.length) process.exitCode = 1;
